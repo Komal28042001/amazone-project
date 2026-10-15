@@ -1,10 +1,19 @@
+
 import fs from 'fs/promises';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { v4 as uuidv4 } from 'uuid';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const ordersFilePath = path.resolve(__dirname, '../data/orders.json');
+
 
 
 export async function createOrder(req, res) {
   try {
-    const data = await fs.readFile('./data/orders.json', 'utf-8');
+   const data = await fs.readFile(ordersFilePath, 'utf-8');
     const orders = JSON.parse(data);
 
     const products = req.body.cart.map((cartItem) => {
@@ -31,10 +40,10 @@ export async function createOrder(req, res) {
 
     orders.unshift(newOrder);
 
-    await fs.writeFile(
-      './data/orders.json',
-      JSON.stringify(orders, null, 2)
-    );
+   await fs.writeFile(
+  ordersFilePath,
+  JSON.stringify(orders, null, 2)
+);
 
     res.json(newOrder);
 
