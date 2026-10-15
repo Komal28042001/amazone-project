@@ -58,7 +58,7 @@ export async function createOrder(req, res) {
 
 export async function getOrders(req, res) {
   try {
-    const data = await fs.readFile('./data/orders.json', 'utf-8');
+    const data = await fs.readFile(ordersFilePath, 'utf-8');
     const orders = JSON.parse(data);
 
     res.json(orders);
@@ -74,7 +74,7 @@ export async function getOrders(req, res) {
 
 export async function getOrder(req, res) {
   try {
-    const data = await fs.readFile('./data/orders.json', 'utf-8');
+    const data = await fs.readFile(ordersFilePath, 'utf-8');
     const orders = JSON.parse(data);
 
     const order = orders.find((order) => {
